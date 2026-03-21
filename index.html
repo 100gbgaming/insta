@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Insights Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+    <header class="top-nav">
+        <div class="left"><span class="back-btn"><h1><strong>←<strong></h1></span> <h1>Reel insights</h1></div>
+        <div class="right"><span>📈</span><sup> <span><h1>⋮</h1></span></sup></div>
+    </header>
+
+    <section class="video-info">
+        <div class="thumb-wrapper">
+            <img src="https://via.placeholder.com/100" alt="Reel" width="720">
+        </div>
+        <div class="icon-bar">
+            <div class="icon-item"><span>♡</span><p>69</p></div>
+            <div class="icon-item"><span>🗨</span><p>6</p></div>
+            <div class="icon-item"><span>🔄</span><p>0</p></div>
+            <div class="icon-item"><span>✈</span><p>7</p></div>
+            <div class="icon-item"><span>🔖</span><p>0</p></div>
+        </div>
+    </section>
+
+    <nav class="main-tabs">
+        <button class="tab-btn active" onclick="showTab(event, 'overview')">Overview</button>
+        <button class="tab-btn" onclick="showTab(event, 'engagement')">Engagement</button>
+        <button class="tab-btn" onclick="showTab(event, 'audience')">Audience</button>
+    </nav>
+
+    <main>
+        <div id="overview" class="content-pane active">
+            <div class="sec-head"><h3>Summary ⓘ</h3></div>
+            <div class="grid-stats">
+                <div class="card"><p>Views</p><strong>4,268</strong></div>
+                <div class="card"><p>Viewers</p><strong>150</strong></div>
+                <div class="card"><p>Avg. watch time</p><strong>9s</strong></div>
+                <div class="card"><p>Follows</p><strong>4</strong></div>
+            </div>
+
+            <div class="sec-head"><h3>Views ⓘ</h3> <span class="val">4,268</span></div>
+            <div class="sec-head"><h3>How long people watched your reel ⓘ</h3></div>
+            <div class="chart-box"><canvas id="retentionChart"></canvas></div>
+
+            <div class="sec-head"><h3>Top sources of views ⓘ</h3></div>
+            <div id="sources-list" class="list-container"></div>
+        </div>
+
+        <div id="engagement" class="content-pane">
+            <div class="sec-head"><h3>Interactions ⓘ</h3></div>
+            <div class="row-stats">
+                <div class="row"><span>Likes</span><strong>69</strong></div>
+                <div class="row"><span>Comments</span><strong>6</strong></div>
+                <div class="row"><span>Shares</span><strong>7</strong></div>
+                <div class="row"><span>Saves</span><strong>0</strong></div>
+            </div>
+        </div>
+
+        <div id="audience" class="content-pane">
+            <div class="sec-head"><h3>Who viewed your reel ⓘ</h3></div>
+            <div class="follower-split">
+                <div class="bar-row">
+                    <label>Followers</label>
+                    <div class="bar-bg"><div class="bar-fill pink" style="width: 21.3%"></div></div>
+                    <span>21.3%</span>
+                </div>
+                <div class="bar-row">
+                    <label>Non-followers</label>
+                    <div class="bar-bg"><div class="bar-fill purple" style="width: 78.7%"></div></div>
+                    <span>78.7%</span>
+                </div>
+            </div>
+
+            <div class="sec-head"><h3>Audience details ⓘ</h3></div>
+            <div class="pill-tabs">
+                <button class="pill active" onclick="showSub(event, 'age-view')">Age</button>
+                <button class="pill" onclick="showSub(event, 'country-view')">Country</button>
+                <button class="pill" onclick="showSub(event, 'gender-view')">Gender</button>
+            </div>
+            <div id="age-view" class="sub-pane active"></div>
+            <div id="country-view" class="sub-pane"></div>
+            <div id="gender-view" class="sub-pane"></div>
+        </div>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
